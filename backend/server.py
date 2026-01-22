@@ -165,7 +165,28 @@ async def detect_accident(accident_data: AccidentEventCreate, current_user: dict
             
             recipients = [c['email'] for c in contacts]
             
-            alert_message = f\"\"\"EMERGENCY ALERT\n            \nUser: {user_doc.get('name', 'Unknown')}\nSeverity: {lstm_prediction['severity']}\nConfidence: {lstm_prediction['confidence']:.2%}\n\nLocation: Latitude {accident_data.location.get('lat')}, Longitude {accident_data.location.get('lng')}\n\nAI Analysis:\n{ai_analysis['ai_reasoning'][:500]}\n\nPlease take immediate action.\"\"\"\n            \n            alert = Alert(\n                accident_id=accident.id,\n                recipients=recipients,\n                message=alert_message,\n                severity=lstm_prediction['severity']\n            )\n            \n            alert_doc = alert.model_dump()\n            alert_doc['created_at'] = alert_doc['created_at'].isoformat()
+            alert_message = f"""EMERGENCY ALERT
+
+User: {user_doc.get('name', 'Unknown')}
+Severity: {lstm_prediction['severity']}
+Confidence: {lstm_prediction['confidence']:.2%}
+
+Location: Latitude {accident_data.location.get('lat')}, Longitude {accident_data.location.get('lng')}
+
+AI Analysis:
+{ai_analysis['ai_reasoning'][:500]}
+
+Please take immediate action."""
+            
+            alert = Alert(
+                accident_id=accident.id,
+                recipients=recipients,
+                message=alert_message,
+                severity=lstm_prediction['severity']
+            )
+            
+            alert_doc = alert.model_dump()
+            alert_doc['created_at'] = alert_doc['created_at'].isoformat()
             await db.alerts.insert_one(alert_doc)
             
             asyncio.create_task(send_alerts_async(recipients, alert_message, lstm_prediction['severity'], alert.id))
