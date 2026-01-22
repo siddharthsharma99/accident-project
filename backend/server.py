@@ -198,7 +198,7 @@ Please take immediate action."""
         raise HTTPException(status_code=500, detail=f"Detection failed: {str(e)}")
 
 async def send_alerts_async(recipients: List[str], message: str, severity: str, alert_id: str):
-    \"\"\"Background task to send alerts\"\"\"
+    """Background task to send alerts"""
     delivery_status = {}
     
     for recipient in recipients:
