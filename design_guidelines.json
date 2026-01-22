@@ -1,0 +1,111 @@
+{
+  "brand_identity": {
+    "name": "EmergentGuard",
+    "tone": "Tactical, Authoritative, Urgent, Intelligent",
+    "principles": [
+      "Clarity over Decoration: In emergencies, readability is survival.",
+      "Tactical Precision: Use 1px borders, sharp corners, and high contrast.",
+      "Data Density: Dashboards should be dense but scannable.",
+      "Visual Urgency: Use color (Red/Amber) only for status, not decoration."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Chivo, sans-serif",
+      "weights": ["700", "900"],
+      "tracking": "tight",
+      "usage": "All page titles, section headers, and major metrics."
+    },
+    "body": {
+      "font_family": "Public Sans, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "General text, data tables, form inputs."
+    },
+    "mono": {
+      "font_family": "JetBrains Mono, monospace",
+      "usage": "Timestamps, coordinates, ID codes, raw data logs."
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Command Slate",
+        "hex": "#0F172A",
+        "tailwind": "bg-slate-900"
+      },
+      "secondary": {
+        "name": "Tactical White",
+        "hex": "#FFFFFF",
+        "tailwind": "bg-white"
+      },
+      "accent_critical": {
+        "name": "Signal Red",
+        "hex": "#DC2626",
+        "tailwind": "text-red-600 bg-red-600"
+      },
+      "accent_warning": {
+        "name": "Caution Amber",
+        "hex": "#F59E0B",
+        "tailwind": "text-amber-500 bg-amber-500"
+      },
+      "accent_safe": {
+        "name": "Clear Teal",
+        "hex": "#0D9488",
+        "tailwind": "text-teal-600 bg-teal-600"
+      },
+      "background": {
+        "app": "#F8FAFC",
+        "sidebar": "#0F172A"
+      }
+    },
+    "usage_rules": [
+      "Never use gradients for backgrounds. Use flat, solid colors.",
+      "Sidebar must be Dark (Slate-900) with White text.",
+      "Main content area must be Light (Slate-50) with Dark text.",
+      "Status colors (Red/Amber) must be used sparingly for alerts only."
+    ]
+  },
+  "components": {
+    "buttons": {
+      "style": "Sharp corners or minimal radius (rounded-sm).",
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm",
+      "destructive": "bg-red-600 text-white hover:bg-red-700 shadow-sm",
+      "outline": "border-2 border-slate-200 hover:border-slate-900 hover:bg-transparent text-slate-900"
+    },
+    "cards": {
+      "style": "Flat white background, 1px solid border (slate-200), no shadow or very subtle shadow-sm.",
+      "header": "Border-bottom (slate-100) with bold uppercase title."
+    },
+    "inputs": {
+      "style": "bg-white border-slate-300 focus:ring-2 focus:ring-slate-900 focus:border-transparent rounded-sm"
+    },
+    "status_badges": {
+      "style": "Uppercased, tracking-wider, font-bold, text-xs, px-2 py-1 rounded-sm.",
+      "critical": "bg-red-100 text-red-700 border border-red-200",
+      "warning": "bg-amber-100 text-amber-700 border border-amber-200",
+      "normal": "bg-emerald-100 text-emerald-700 border border-emerald-200"
+    }
+  },
+  "layout": {
+    "dashboard_grid": "Bento Grid: Mix of 1x1 (stats), 2x1 (charts), and 2x2 (maps) blocks.",
+    "spacing": "Use 'dense' spacing for data tables (py-2) but 'generous' spacing for page containers (p-8).",
+    "container": "max-w-7xl mx-auto"
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1737505599162-d9932323a889",
+      "map_preview": "https://images.unsplash.com/flagged/photo-1580051720305-a944536881fb",
+      "alert_bg": "https://images.unsplash.com/photo-1588268393007-068bc70a443d"
+    },
+    "icons": "Use Lucide React icons. Prefer 'outline' style with 1.5px stroke width."
+  },
+  "universal_guidelines": [
+    "DO NOT use 'Inter' for headings. Use 'Chivo'.",
+    "DO NOT use rounded-xl or rounded-2xl. Keep it sharp (rounded-sm or rounded-md).",
+    "DO NOT use purple or pink. This is a serious emergency tool.",
+    "Ensure all interactive elements have 'data-testid'.",
+    "Use 'sonner' for all toast notifications.",
+    "Charts must be accessible (high contrast lines, clear legends)."
+  ],
+  "instructions_to_main_agent": "You are building a professional Emergency Response System. It should look like a command center. Prioritize data visibility. The 'Emergent AI' aspect should be visualized via a 'Reasoning Log' or 'AI Analysis' panel in the dashboard, showing real-time text updates of the AI's thought process."
+}
