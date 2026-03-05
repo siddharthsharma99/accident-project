@@ -1,4 +1,5 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Depends
+from fastapi import Body
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -40,25 +41,30 @@ logger = logging.getLogger(__name__)
 async def root():
     return {"message": "EmergentGuard API - AI Accident Detection System"}
 
-@api_router.post("/auth/signup", response_model=Token)
-async def signup(user_data: UserCreate):
-    existing = await db.users.find_one({"email": user_data.email}, {"_id": 0})
-    if existing:
-        raise HTTPException(status_code=400, detail="Email already registered")
+@api_router.post("/auth/login", response_model=Token)
+async def login(credentials: UserLogin):
+    user_doc = await db.users.find_one({"email": credentials.email}, {"_id": 0})
     
-    user_dict = user_data.model_dump()
-    hashed_pw = hash_password(user_dict.pop("password"))
-    
-    user = User(**user_dict)
-    doc = user.model_dump()
-    doc['created_at'] = doc['created_at'].isoformat()
-    doc['password_hash'] = hashed_pw
-    
-    await db.users.insert_one(doc)
-    
-    token = create_access_token({"user_id": user.id, "email": user.email, "role": user.role})
-    return Token(token=token, user=user)
+    if not user_doc:
+        raise HTTPException(status_code=401, detail="Invalid credentials")
 
+    if not verify_password(credentials.password, user_doc["password_hash"]):
+        raise HTTPException(status_code=401, detail="Invalid credentials")
+
+    if isinstance(user_doc["created_at"], str):
+        user_doc["created_at"] = datetime.fromisoformat(user_doc["created_at"])
+
+    user_doc.pop("password_hash")
+
+    user = User(**user_doc)
+
+    token = create_access_token({
+        "user_id": user.id,
+        "email": user.email,
+        "role": user.role
+    })
+
+    return Token(token=token, user=user)
 @api_router.post("/auth/login", response_model=Token)
 async def login(credentials: UserLogin):
     user_doc = await db.users.find_one({"email": credentials.email}, {"_id": 0})
